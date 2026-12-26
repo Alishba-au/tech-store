@@ -1,0 +1,64 @@
+<!-- Name: Alishba Aftab | Reg No: 2603410 | Date: 13th December, 2026 | Description: E-commerce Shop with Dynamic Cart -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tech Store - Cart (Alishba Aftab)</title>
+  <link rel="stylesheet" href="css/lab13.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <style>
+    /* Fallback layout styles in case shop.css needs extra spacing */
+    .shop-layout { display: flex; flex-wrap: wrap; gap: 25px; max-width: 1100px; margin: 25px auto; padding: 0 15px; }
+    #products { flex: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+    .product-card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; text-align: center; background: #fff; color: #222; }
+    .product-card img { width: 100px; height: 100px; object-fit: contain; }
+    .cart-panel { flex: 1; min-width: 300px; border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: #fff; color: #222; height: fit-content; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 15px; font-size: 14px; }
+    th, td { padding: 8px 4px; border-bottom: 1px solid #eee; text-align: left; }
+    .qty-btn { padding: 2px 7px; font-weight: bold; }
+    .del-btn { background: #c0392b; color: white; border: none; border-radius: 4px; padding: 3px 7px; }
+    .badge { background: #f4b400; color: #000; padding: 2px 8px; border-radius: 12px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background: #1f4e79; color: white;">
+    <h2>Tech Store – Alishba Aftab</h2>
+    <div>Cart <span id="cartBadge" class="badge">0</span></div>
+  </header>
+
+  <main class="shop-layout">
+    <!-- Step 2: Empty section filled dynamically by showProducts() -->
+    <section id="products"></section>
+
+    <!-- Cart Panel -->
+    <aside class="cart-panel">
+      <h3>Your Cart</h3>
+      <p id="emptyMsg">Your cart is empty.</p>
+      
+      <table id="cartTable">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+
+      <h4 id="cartTotal">Total: Rs. 0</h4>
+      <div style="display: flex; gap: 10px; margin-top: 12px;">
+        <button id="checkoutBtn">Checkout</button>
+        <button id="emptyBtn" style="background: #7f8c8d;">Empty cart</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Step 1: Link products.js first, then cart.js at the end of body -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+
+</body>
+</html>
